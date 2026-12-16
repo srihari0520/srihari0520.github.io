@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srihari Boppana portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a data scientist, with an animated 3D point-cloud mountain range in the hero. It shows a portrait photo, work experience, research studies, a scrollable gallery of analysis figures, machine learning projects, skills, education, references and contact links. Dark alpine-night look with warm alpenglow accents, like a developer or data science personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#14131b;--bg2:#1c1a26;--panel:#211f2d;--line:#34314a;--ink:#f3f1f7;--mute:#b5b0c6;--ice:#9cc9e8;--glow:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+a{color:var(--ice)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 32px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;color:var(--mute);margin:3px 4px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.btn.main{background:var(--glow);border-color:var(--glow);color:#1b0f0a}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{border-color:#5a5478}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(20,19,27,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Sora;font-size:18px;margin-right:auto}
+nav b span{color:var(--glow)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:720px){nav .links{display:none}}
+</style>
+<nav><div class="wrap"><b>Srihari<span>.</span></b>
+<div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#gallery">Gallery</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#references">References</a><a href="#contact">Contact</a></div>
+<a class="btn main" href="mailto:srihari.boppana2001@gmail.com">Say hi</a></div></nav>
+
+<style>
+#hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:center;overflow:hidden;background:radial-gradient(120% 80% at 75% 100%,#3a2233 0%,var(--bg) 60%)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:40px;align-items:center}
+.me{position:relative;justify-self:center;width:min(100%,380px)}
+.me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:28px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.me::before{content:"";position:absolute;inset:-14px;border-radius:36px;border:1px solid rgba(255,122,89,.45);transform:rotate(-3deg)}
+.me span{position:absolute;left:-18px;bottom:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.me span b{color:var(--glow)}
+@media(max-width:860px){#hero .wrap{grid-template-columns:1fr}.me{width:min(70%,300px);order:-1}}
+#hero h1{font-size:clamp(44px,7vw,84px);font-weight:700;letter-spacing:-.02em}
+#hero .role{font-size:clamp(20px,2.4vw,26px);color:var(--ice);margin:14px 0 18px;min-height:1.4em;font-family:Sora}
+#hero .role i{display:inline-block;width:2px;height:1em;background:var(--glow);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#hero p{max-width:52ch;color:var(--mute);font-size:18px;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:48px;max-width:760px}
+.stats div{background:rgba(33,31,45,.7);border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(6px)}
+.stats b{display:block;font-family:Sora;font-size:clamp(24px,3vw,32px);color:var(--glow)}
+.stats span{font-size:13px;color:var(--mute)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header id="hero">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="wrap band">
+<div>
+<h1>Srihari Boppana</h1>
+<div class="role"><span id="typed">Data Scientist</span><i></i></div>
+<p>I turn messy operational and clinical data into models, pipelines and dashboards that people actually use, then explain the results in plain language to the teams who act on them.</p>
+<div class="ctas"><a class="btn main" href="#projects">See my work</a><a class="btn" href="https://github.com/srihari0520">GitHub</a><a class="btn" href="https://www.linkedin.com/in/srihari-b-39b19b1b5">LinkedIn</a></div>
+<div class="stats">
+<div><b>4.0</b><span>GPA, MS Data Science</span></div>
+<div><b>70+</b><span>daily users of my tools</span></div>
+<div><b>8 hrs</b><span>manual work automated</span></div>
+<div><b>62.5K</b><span>prescriptions analyzed</span></div>
+</div>
+</div>
+<figure class="me" style="margin:0"><img src="img/srihari.webp" alt="Portrait of Srihari Boppana in a grey suit and University of Oklahoma graduation stole" width="720" height="899"><span><b>MS, OU</b> · Class of 2025</span></figure>
+</div>
+</header>
+
+<style>
+#about .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+#about p{color:var(--mute);margin:0 0 16px;font-size:17px}
+#about p strong{color:var(--ink)}
+.trek{background:linear-gradient(160deg,#2a2236,#1c1a26);position:relative;overflow:hidden}
+.treks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.treks figure{margin:0;position:relative}.treks img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;cursor:zoom-in}.treks figcaption{position:absolute;left:8px;bottom:8px;background:rgba(20,19,27,.8);padding:3px 9px;border-radius:99px;font-size:13px}
+.trek h3{font-size:22px;margin-bottom:8px}
+@media(max-width:820px){#about .grid{grid-template-columns:1fr}}
+</style>
+<section id="about" class="band"><div class="wrap grid">
+<div>
+<h2>About me</h2>
+<p>I'm a data scientist with a <strong>Master's in Data Science and Analytics from the University of Oklahoma (4.0 GPA)</strong>. Right now I work at <strong>Bosch</strong>, where I forecast HVAC sales, build anomaly detection models on material flow data, and run the pipelines and Power BI reports that operations teams open every morning.</p>
+<p>Before that I built clinical NLP and ML models at Complete Orthopaedics and analyzed pre and post fMRI scans for 23 research participants at OU Health Sciences. I like the whole path: pulling the data, cleaning it, modeling it, deploying it with Docker and Kubernetes, and then sitting down with the people who need the answer.</p>
+<p>I work mostly in <strong>Python, R and SQL</strong>, and I care about results people can trust: validated data, reproducible experiments, and charts that say one thing clearly.</p>
+</div>
+<div class="card trek">
+<div class="treks"><figure><img data-zoom src="img/trek_snow.webp" alt="Srihari on a snowy creek trail near Pikes Peak, Colorado" loading="lazy" width="771" height="1000"><figcaption>Pikes Peak trail, Colorado</figcaption></figure><figure><img data-zoom src="img/trek_redrocks.webp" alt="View over red rock formations and pine hills in Colorado" loading="lazy" width="599" height="986"><figcaption>Red rocks, Colorado</figcaption></figure></div>
+<h3>Off the clock: above the tree line</h3>
+<p style="margin:0;color:var(--mute)">When I'm not wrangling data, I'm wrangling switchbacks. Give me a backpack, a trail that keeps going up and zero cell signal, and I'm happy. My personal happiness model has one strong feature, altitude, and so far it hasn't overfit. I just keep collecting more data, one summit at a time. Most recent fieldwork: Pikes Peak and the red rocks of Colorado.</p>
+</div>
+</div></section>
+
+<style>
+#experience{background:var(--bg2)}
+.tl{display:grid;gap:18px}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
+.job .when{color:var(--glow);font-weight:600;font-size:15px;padding-top:4px}
+.job .when small{display:block;color:var(--mute);font-weight:400}
+.job h3{font-size:21px}
+.job .org{color:var(--ice);margin:4px 0 12px}
+.job ul{margin:0;padding-left:18px;color:var(--mute)}
+.job li{margin-bottom:6px}
+.job li b{color:var(--ink);font-weight:600}
+@media(max-width:720px){.job{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="experience" class="band"><div class="wrap">
+<h2>Experience</h2>
+<p class="lead">From forecasting sales on a factory floor to modeling clinical text, here's where I've shipped work.</p>
+<div class="tl" id="jobs"></div>
+</div></section>
+
+<style>
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.dash .card h3{font-size:20px;margin-bottom:6px}
+.dash .card p{color:var(--mute);margin:0 0 14px;font-size:15px}
+.shot{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.mock{background:#efeefa;border-radius:12px;padding:12px;display:grid;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kpis span{background:#fff;border:1.5px solid #2a2a40;border-radius:6px;height:34px;display:grid;place-items:center;font:600 13px Inter;color:#2a2a40}
+.bars{display:flex;align-items:flex-end;gap:6px;height:80px;background:#fff;border:1.5px solid #2a2a40;border-radius:6px;padding:8px}
+.bars i{flex:1;background:#e88a9a;border-radius:3px 3px 0 0}
+.bars i:nth-child(3n){background:#1e5bd8}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:760px){.dash{grid-template-columns:1fr}}
+</style>
+<section id="dashboards" class="band"><div class="wrap">
+<h2>Featured work at Bosch</h2>
+<p class="lead">Two of the Power BI reports I built for operations. Each one has a page navigator, filters by shift, team and area, and refreshes automatically every morning.</p>
+<div class="dash">
+<div class="card"><h3>Inventory Control Daily KPI Report</h3><p>Rack and JH audit accuracy, internal logistics loss rate, units produced by line and shift, a 6-week KPI trend, material handling against losses, and units lost by line and cause. Built in Power BI with DAX on SAP, labor and disruption data.</p><img class="shot" data-zoom src="img/bosch_kpi.webp" alt="Inventory Control Daily KPI Report dashboard in Power BI" loading="lazy" width="1635" height="924"></div>
+<div class="card"><h3>Milk Runs and Trucker Workload</h3><p>Total milk runs, hours on milk runs, runs per shift, truckers needed, how a trucker's shift is spent, and milk run minutes by hour of day across Shift 1 and Shift 2, so leads can balance workload.</p><img class="shot" data-zoom src="img/bosch_milkruns.webp" alt="Milk Runs and Trucker Workload dashboard in Power BI" loading="lazy" width="1660" height="933"></div>
+</div>
+<p class="note">Click a dashboard to enlarge it. Coworker names are blurred.</p>
+</div></section>
+
+<style>
+#research{background:var(--bg2)}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rgrid .card big{display:block;font-family:Sora;font-size:40px;font-weight:700;color:var(--glow);line-height:1}
+.rgrid .card small{display:block;color:var(--mute);font-size:13px;margin:4px 0 14px}
+.rgrid h3{font-size:19px;margin-bottom:8px}
+.rgrid p{color:var(--mute);font-size:15px;margin:0 0 12px}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section id="research" class="band"><div class="wrap">
+<h2>Research</h2>
+<p class="lead">Healthcare research where the hard part was linking messy public and clinical datasets before any modeling could start.</p>
+<div class="rgrid" id="studies"></div>
+</div></section>
+
+
+<style>
+#gallery .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+#gallery figure{flex:0 0 min(86%,560px);scroll-snap-align:start;margin:0;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+#gallery figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;cursor:zoom-in}
+#gallery figcaption{background:var(--panel);padding:14px 18px;font-size:15px;color:var(--mute)}
+#gallery figcaption b{display:block;color:var(--ink);font-family:Sora;font-size:16px;margin-bottom:2px}
+.gnav{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.gf{display:flex;gap:8px;flex-wrap:wrap;margin-right:auto}
+.gf button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 15px Inter;cursor:pointer}
+.gf button.on{background:var(--glow);border-color:var(--glow);color:#1b0f0a}
+.gnav>button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.gnav>button:focus-visible{outline:2px solid var(--ice)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(10,9,14,.92);display:none;place-items:center;padding:20px;cursor:zoom-out}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:90vh;border-radius:12px;background:#fff}
+</style>
+<section id="gallery" class="band"><div class="wrap">
+<h2>Analysis gallery</h2>
+<p class="lead">All 30 figures from my two R research reports: data quality checks, clustering, model diagnostics, PCA and nonparametric comparisons. Filter by study, scroll sideways, and tap any figure to enlarge it.</p>
+<div class="gnav"><div class="gf" id="gf"><button data-f="all" class="on">All 30</button><button data-f="study1">Hospital quality study</button><button data-f="study3">Medicare prescribing study</button></div><button id="gprev" aria-label="Previous figure">←</button><button id="gnext" aria-label="Next figure">→</button></div>
+<div class="rail" id="rail" tabindex="0"></div>
+</div></section>
+<div id="lb" role="dialog" aria-label="Enlarged figure"><img id="lbimg" alt=""></div>
+
+
+<style>
+#diabetes{background:var(--bg2)}
+#diabetes .dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:start}
+#diabetes ul{color:var(--mute);padding-left:18px;margin:0 0 20px}
+#diabetes li{margin-bottom:8px}#diabetes li b{color:var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shots figure{margin:0}.shots img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:860px){#diabetes .dg{grid-template-columns:1fr}}
+</style>
+<section id="diabetes" class="band"><div class="wrap">
+<h2>Featured project: Diabetes Insights</h2>
+<p class="lead">A full-stack public health dashboard on CDC BRFSS data: a Flask REST API serving filtered JSON to D3.js and Chart.js pages, built with a user-centered, task-driven design.</p>
+<div class="dg">
+<div>
+<ul>
+<li><b>Age:</b> prevalence rises sharply after 45, with the highest risk at 65 and older.</li>
+<li><b>Gender and education:</b> women with lower education show higher diabetes rates than men at the same level.</li>
+<li><b>Behavior:</b> diabetic respondents cluster in the high-BMI, high unhealthy-days quadrant.</li>
+<li><b>Income and access:</b> lower-income groups report higher prevalence and more trouble affording care.</li>
+<li><b>Engineering:</b> API responses averaged under 300 ms across filter combinations; usability tested with 6 users across desktop, tablet and phone.</li>
+</ul>
+<div class="ctas"><a class="btn main" href="https://srihari0520.github.io/assets/projects/diabetes-insights/frontend/health_disparities.html">Open live dashboard</a><a class="btn" href="https://srihari0520.github.io/assets/projects/diabetes-insights/Report.pdf">Read the report</a></div>
+</div>
+<div class="shots">
+<figure><img data-zoom src="img/diabetes_overview.webp" alt="Diabetes Insights overview page" loading="lazy" width="667" height="397"><figcaption>Overview</figcaption></figure>
+<figure><img data-zoom src="img/diabetes_trends.webp" alt="Diabetes trends page with multi-line chart" loading="lazy" width="667" height="396"><figcaption>Diabetes trends by age</figcaption></figure>
+<figure><img data-zoom src="img/diabetes_factors.webp" alt="Health-related factors page with scatterplot and donut charts" loading="lazy" width="667" height="379"><figcaption>Health-related factors</figcaption></figure>
+<figure><img data-zoom src="img/diabetes_disparities.webp" alt="Health disparities page with grouped and stacked bars" loading="lazy" width="667" height="399"><figcaption>Health disparities</figcaption></figure>
+</div>
+</div>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.proj{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.proj .tag{font-size:13px;color:var(--glow);font-weight:600;margin-bottom:8px}
+.proj h3{font-size:19px;margin-bottom:8px}
+.proj p{color:var(--mute);font-size:15px;margin:0 0 12px;flex:1}
+.proj .go{color:var(--ice);font-weight:600;font-size:15px;margin-top:12px}
+@media(max-width:960px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section id="projects" class="band"><div class="wrap">
+<h2>Projects</h2>
+<p class="lead">Machine learning, analytics and engineering projects. Each card opens the full write-up with code and reports.</p>
+<div class="pgrid" id="proj"></div>
+</div></section>
+
+<style>
+#skills{background:var(--bg2)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sgrid h3{font-size:17px;margin-bottom:10px;color:var(--ice)}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sgrid{grid-template-columns:1fr}}
+</style>
+<section id="skills" class="band"><div class="wrap">
+<h2>Skills</h2>
+<p class="lead">The tools I reach for, grouped the way I use them.</p>
+<div class="sgrid" id="skillgrid"></div>
+</div></section>
+
+<style>
+.eduwrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:24px;margin-top:24px;align-items:start}
+.grad{margin:0}.grad img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);display:block}
+@media(max-width:820px){.eduwrap{grid-template-columns:1fr}.grad{max-width:340px}}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.edu h3{font-size:19px;margin-bottom:4px}
+.edu p{color:var(--mute);margin:0}
+.edu .gpa{color:var(--glow);font-weight:600}
+@media(max-width:720px){.edu{grid-template-columns:1fr}}
+</style>
+<section id="education" class="band"><div class="wrap">
+<h2>Education and certifications</h2>
+<div class="eduwrap"><figure class="grad"><img src="img/graduation.webp" alt="Srihari at the University of Oklahoma Class of 2025 commencement" loading="lazy" width="720" height="864"></figure>
+<div class="edu">
+<div class="card"><h3>MS, Data Science and Analytics</h3><p>University of Oklahoma, Norman, OK</p><p>Aug 2023 to May 2025 · <span class="gpa">GPA 4.0/4.0</span></p></div>
+<div class="card"><h3>B.Tech, Electronics and Communication Engineering</h3><p>Gokaraju Rangaraju Institute of Engineering and Technology, Hyderabad, India</p></div>
+<div class="card"><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services</p></div>
+<div class="card"><h3>Python Programming</h3><p>NPTEL · Volunteer Data Analyst, American Red Cross, Disaster Management Department</p></div>
+</div></div>
+</div></section>
+
+<style>
+#references{background:var(--bg2)}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.refs .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 17px Sora;background:#3a2a4a;color:var(--glow);margin-bottom:14px}
+.refs h3{font-size:19px;margin-bottom:4px}
+.refs p{color:var(--mute);margin:0;font-size:15px}
+@media(max-width:900px){.refs{grid-template-columns:1fr}}
+</style>
+<section id="references" class="band"><div class="wrap">
+<h2>References</h2>
+<p class="lead">People I've worked with directly. Contact details are available on request.</p>
+<div class="refs">
+<div class="card"><div class="av">MM</div><h3>Matthew Masapollo, PhD</h3><p>Assistant Professor and Principal Investigator, Speech Motor Control Lab, OU Health College of Allied Health</p></div>
+<div class="card"><div class="av">AB</div><h3>Anna Ballinger</h3><p>Former Inventory Control Manager, Bosch</p></div>
+<div class="card"><div class="av">WB</div><h3>Wade Baldwin</h3><p>Receiving and Shipping Director, Bosch</p></div>
+</div>
+</div></section>
+
+<style>
+#contact{text-align:center;background:radial-gradient(90% 120% at 50% 0%,#3a2233,var(--bg) 70%)}
+#contact h2{font-size:clamp(34px,5vw,52px)}
+#contact p{color:var(--mute);max-width:52ch;margin:12px auto 28px}
+#contact .ctas{justify-content:center}
+#contact .mail{display:block;margin-top:20px;color:var(--ink);font-size:17px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px;border-top:1px solid var(--line)}
+</style>
+<section id="contact" class="band"><div class="wrap">
+<h2>Let's build something with your data</h2>
+<p>I'm open to data scientist, data engineer and ML engineer roles. If you have a messy dataset and a real question, I'd love to hear about it.</p>
+<div class="ctas"><a class="btn main" href="mailto:srihari.boppana2001@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/srihari-b-39b19b1b5">LinkedIn</a><a class="btn" href="https://github.com/srihari0520">GitHub</a></div>
+<span class="mail">srihari.boppana2001@gmail.com</span>
+</div></section>
+<footer>Srihari Boppana · Data Scientist | AI/ML and Data Engineering · Built with Three.js</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jobs=[
+ {when:"Mar 2026 to Present",type:"Contract",title:"Data Scientist",org:"Bosch · Norman, OK",pts:[
+  "<b>Forecast HVAC sales</b> with models built in Python and R, and delivered recurring Power BI and Tableau sales reports that give sales leadership a forward view for planning.",
+  "Built <b>anomaly detection models</b> in scikit-learn on PySpark in Databricks and Snowflake to surface delays and bottlenecks in material flow, and presented findings to operations leads.",
+  "Built <b>2 Power BI dashboards</b> with DAX that refresh every morning, tracking audit accuracy, units lost by line and cause, and trucker workload across 2 shifts.",
+  "Built a one-click <b>SAP data pipeline</b> in Python (pandas, NumPy) and SQL, orchestrated with Airflow, with Git-versioned checks for missing, duplicate and out-of-range records.",
+  "Automated a <b>full day (about 8 hours)</b> of manual MES scheduling, and shipped a Power Apps tool used by <b>70+ people across 4 teams</b> through CI/CD."]},
+ {when:"Jan 2026 to Feb 2026",type:"Freelance",title:"Data Scientist, AI/ML",org:"Complete Orthopaedics · Remote",pts:[
+  "Built and evaluated <b>ML classification models</b> in Python and R on clinical data, compared model versions with A/B testing, and explained key drivers and limits to the clinical team.",
+  "Classified unstructured clinical text with <b>NLP models</b> using embeddings in TensorFlow and PyTorch, tracking experiments in MLflow with hypothesis testing.",
+  "Cut query response time by <b>over 50%</b> with a BigQuery service on Docker and Kubernetes, and improved processing efficiency by <b>about 30%</b> by migrating workloads to AWS (S3, SageMaker)."]},
+ {when:"Jan 2025 to Dec 2025",type:"Research",title:"Data Scientist",org:"University of Oklahoma Health Sciences · Oklahoma City, OK",pts:[
+  "Analyzed <b>pre and post fMRI scans for 23 research participants</b> with Dr. Matthew Masapollo, building Python connectivity-matrix pipelines to measure how brain activity changed across tests.",
+  "Validated regression and survival analysis models in R and explained clinical study results to research teams.",
+  "Improved ETL reliability with Docker and Kubernetes on Azure and SQL Server, and cut API incident resolution time by <b>about 40%</b>."]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="card job"><div class="when">${j.when}<small>${j.type}</small></div><div><h3>${j.title}</h3><div class="org">${j.org}</div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>`).join('');
+
+const studies=[
+ {big:"6.43 yrs",cap:"median delay, 62,546 prescriptions",t:"From drug evidence to real-world prescribing",d:"Linked Medicare Part D prescribing with FDA product and label data, ClinicalTrials.gov, provider taxonomy and enrollment records in R, using parallel processing and chunked joins. Tested how the delay varies by prescriber type and facility with Kruskal-Wallis, Wilcoxon and Spearman tests.",tags:["R","data.table","Medicare Part D","Nonparametric tests"]},
+ {big:"0.956",cap:"random forest ROC AUC, 4,277 hospitals",t:"Hospital quality profile of pediatric epilepsy centers",d:"Built a composite quality score from CMS measures for timeliness, infections, readmissions and mortality, then modeled which hospitals look like specialized epilepsy centers with regularized logistic regression, random forest and a mixed-effects model across 55 states and territories, with calibration and PCA checks.",tags:["R","tidymodels","Random Forest","Mixed models"]},
+ {big:"23",cap:"research participants, pre and post scans",t:"fMRI brain connectivity analysis",d:"Managed and analyzed longitudinal fMRI data in the Speech Motor Control Lab, validating scans and building Python pipelines for connectivity matrices to compare how the brain responds across different tests.",tags:["Python","fMRI","Neuroscience","Reproducible pipelines"]}
+];
+document.getElementById('studies').innerHTML=studies.map(s=>`<div class="card tilt"><big>${s.big}</big><small>${s.cap}</small><h3>${s.t}</h3><p>${s.d}</p>${s.tags.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`).join('');
+
+const base="https://srihari0520.github.io/assets/projects/";
+const proj=[
+ ["hospital-readmission","Healthcare ML","Hospital Readmission Prediction","Compared C5.0 boosted trees, random forest, MARS, logistic regression and neural networks to predict patient readmission.",["R","C5.0","Random Forest","MARS"]],
+ ["smoking-drinking-behavior","Classification","Smoking and Drinking Behavior Prediction","Predicted smoking and drinking status from medical and demographic features with clustering and XGBoost.",["R","XGBoost","Clustering"]],
+ ["online-retail-sales-prediction","Revenue modeling","Online Retail Sales Prediction","Predicted purchase revenue from session-level website analytics by comparing MARS, PLS, LASSO and SVM regression.",["R","MARS","LASSO","SVM"]],
+ ["homelessness-analysis","Policy analytics","Homelessness Trends, US vs Ireland","Hand-built datasets of socioeconomic factors and used random forest, Ridge and LASSO to find what drives homelessness in each country.",["Python","R","Random Forest","Ridge"]],
+ ["diabetes-insights","Full stack","Diabetes Insights Dashboard","Interactive dashboard on diabetes risk factors and health disparities, with a Flask API averaging under 300 ms and usability testing with 6 users.",["Flask","pandas","D3.js","Chart.js"]],
+ ["housing-price-prediction","Regression","Housing Price Prediction","Regression models on real-world housing data, with visual analysis of what moves prices.",["R","Regression"]],
+ ["wine-clustering","Unsupervised","Cluster Analysis on Wine Data","Grouped wines by chemical profile with K-Means, PAM and hierarchical clustering, choosing k with elbow and silhouette analysis.",["R","K-Means","PAM"]],
+ ["pan-database","Data engineering","PAN Database System","Relational database for a nonprofit, from ER model to normalized Azure SQL schema, stored procedures and a Java JDBC layer.",["Azure SQL","Java","JDBC"]],
+ ["multidimensional-tree","Algorithms","Multidimensional Attribute Tree","Custom C++ tree with recursive operations for storing and querying multidimensional attributes.",["C++","Data structures"]]
+];
+document.getElementById('proj').innerHTML=proj.map(p=>`<a class="card proj tilt" href="${base}${p[0]}/index.html"><span class="tag">${esc(p[1])}</span><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p><div>${p[4].map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><span class="go">View project →</span></a>`).join('');
+
+const skills=[
+ ["Languages",["Python","pandas","NumPy","scikit-learn","SQL","R","tidyverse","tidymodels","data.table","Java","C++"]],
+ ["Machine learning",["Regression","Classification","K-means clustering","Random Forest","XGBoost","Forecasting","NLP","Anomaly detection","TensorFlow","PyTorch"]],
+ ["Statistics and experimentation",["A/B testing","Hypothesis testing","Nonparametric tests","Mixed-effects models","Survival analysis","PCA","Model calibration"]],
+ ["Data engineering",["PySpark (Spark)","Databricks","Airflow","Snowflake","BigQuery","SQL Server","SAP data extraction","ETL pipelines","Data validation"]],
+ ["MLOps and cloud",["MLflow","Docker","Kubernetes","CI/CD","Git","AWS (S3, SageMaker)","Microsoft Azure"]],
+ ["Visualization",["Power BI (DAX)","Tableau","ggplot2","D3.js","Chart.js","Dashboards","Stakeholder communication"]]
+];
+document.getElementById('skillgrid').innerHTML=skills.map(s=>`<div class="card"><h3>${s[0]}</h3>${s[1].map(x=>`<span class="chip">${x}</span>`).join('')}</div>`).join('');
+
+const c1=["Missing data by variable","Distribution of composite z-scores","Domain z-score distributions","Domain correlation matrix","Composite scores by hospital ownership","Choosing k with the elbow method","Silhouette plot for k-means","CMS star rating vs composite score","ROC curves: random forest vs logistic","Precision-recall curves","Random forest variable importance","Random forest calibration curve","Composite scores by performance band","Domain profiles by performance band","PCA of hospital performance domains"];
+const c3=["Distribution of evidence-to-uptake delays","Density of uptake delays","Delay by prescription year","Provider prescription volume (log scale)","Provider type composition","Facility affiliation coverage","Median delay across drugs","Delay distributions by provider type","Evidence-to-uptake delay by provider type","Overlap of delay distributions","Median uptake delay by provider type","Delay by facility affiliation","Prescription volume vs uptake delay","Overall adoption timing categories","Adoption timing by provider type"];
+const pad=n=>String(n).padStart(2,'0');
+const figs=[...c1.map((t,i)=>["study1_figure_"+pad(i+1),t,"Hospital quality profile of pediatric epilepsy centers · 4,277 hospitals"]),...c3.map((t,i)=>["study3_figure_"+pad(i+1),t,"Drug evidence to Medicare prescribing · 62,546 prescriptions"])];
+const rail=document.getElementById('rail');
+const draw=f0=>{rail.innerHTML=figs.filter(f=>f0==='all'||f[0].startsWith(f0)).map(f=>`<figure><img src="img/${f[0]}.webp" alt="${esc(f[1])}" loading="lazy"><figcaption><b>${esc(f[1])}</b>${esc(f[2])}</figcaption></figure>`).join('');rail.scrollLeft=0};draw('all');
+document.getElementById('gf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#gf button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.f)});
+const step=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:'smooth'});
+document.getElementById('gprev').onclick=()=>step(-1);document.getElementById('gnext').onclick=()=>step(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
+document.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&(t.closest('#rail')||t.hasAttribute('data-zoom'))){lbi.src=t.src;lbi.alt=t.alt;lb.classList.add('on')}});
+lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* typed roles */
+const roles=["Data Scientist","AI/ML Engineer","Data Engineer","Trail-certified mountain goat"];
+const el=document.getElementById('typed');
+if(!still){let ri=0,ci=roles[0].length,del=true;
+ const tick=()=>{const w=roles[ri];
+  if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}
+  else{ci++;if(ci>=roles[ri].length){del=true;el.textContent=roles[ri];return setTimeout(tick,1800)}}
+  el.textContent=roles[ri].slice(0,Math.max(ci,0));setTimeout(tick,del?40:75)};
+ setTimeout(tick,2200);}
+
+/* tilt cards */
+if(!still&&matchMedia('(hover:hover)').matches){
+ document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   c.style.transform=`perspective(800px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>{c.style.transform=''});
+ });}
+
+/* 3D point-cloud mountains */
+const cv=document.getElementById('scene');
+if(window.THREE&&cv){
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const S=new THREE.Scene();S.fog=new THREE.Fog(0x14131b,30,95);
+ const C=new THREE.PerspectiveCamera(55,1,.1,200);C.position.set(0,14,44);
+ const N=150,size=110,pos=new Float32Array(N*N*3),col=new Float32Array(N*N*3);
+ const a=new THREE.Color(0x6a5a8c),b=new THREE.Color(0xff7a59),w=new THREE.Color(0xf3f1f7);
+ const h=(x,z,t)=>{const r=Math.max(0,1-Math.abs(z+10)/40);
+  return (Math.sin(x*.09+1.3)*5+Math.sin(x*.21+z*.05)*3.2+Math.cos(z*.13-x*.04)*2.4)*r*1.6+Math.sin(x*.5+t)*.15+Math.sin(z*.4+t*.8)*.15};
+ const g=new THREE.BufferGeometry();
+ const fill=t=>{let k=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=(i/(N-1)-.5)*size,z=(j/(N-1)-.5)*size*.7,y=h(x,z,t);
+  pos[k]=x;pos[k+1]=y;pos[k+2]=z;const m=Math.min(1,Math.max(0,(y+2)/14));const c=m>.82?b.clone().lerp(w,(m-.82)*5):a.clone().lerp(b,m);
+  col[k]=c.r;col[k+1]=c.g;col[k+2]=c.b;k+=3}};
+ fill(0);
+ g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const P=new THREE.Points(g,new THREE.PointsMaterial({size:.32,vertexColors:true,transparent:true,opacity:.95}));
+ P.position.set(14,-8,-6);S.add(P);
+ const sg=new THREE.BufferGeometry(),sp=new Float32Array(600*3);for(let i=0;i<sp.length;i+=3){sp[i]=(Math.random()-.5)*160;sp[i+1]=Math.random()*50+8;sp[i+2]=-Math.random()*60-10}
+ sg.setAttribute('position',new THREE.BufferAttribute(sp,3));S.add(new THREE.Points(sg,new THREE.PointsMaterial({size:.25,color:0x9cc9e8,transparent:true,opacity:.7})));
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const fit=()=>{const W=cv.clientWidth,H=cv.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();P.position.x=W<700?0:14};
+ const ro=new ResizeObserver(fit);ro.observe(cv);fit();
+ let vis=true;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);
+ const t0=performance.now();
+ const loop=()=>{requestAnimationFrame(loop);if(!vis)return;const t=(performance.now()-t0)/1000;
+  if(!still){for(let k=0;k<pos.length;k+=3)pos[k+1]=h(pos[k],pos[k+2],t*.6);g.attributes.position.needsUpdate=true;P.rotation.y=Math.sin(t*.08)*.25}
+  C.position.x+=(mx*8-C.position.x)*.04;C.position.y+=(14-my*5-C.position.y)*.04;C.lookAt(6,0,0);R.render(S,C)};
+ loop();
+}
+}
+</script>
+</body>
+</html>
